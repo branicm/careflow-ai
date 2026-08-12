@@ -5,7 +5,7 @@ scheduling, clock-in/out, AI care notes, billing, and reporting.
 
 ## What's built so far
 
-**Backend** (`/backend`) — Node.js + Express + SQLite (via `better-sqlite3`)
+**Backend** (`/backend`) — Node.js + Express + PostgreSQL (via `pg`)
 - Multi-tenant data model: every record is scoped to an `agency_id`
 - JWT authentication (`/api/auth/register`, `/api/auth/login`)
 - Client Management CRUD (`/api/clients`)
@@ -34,18 +34,20 @@ scheduling, clock-in/out, AI care notes, billing, and reporting.
 - Reports (hours worked, visit compliance, revenue)
 - Mobile app (React Native, for caregivers to clock in/out and view schedules)
 - Role-based permissions beyond admin (office staff, caregiver logins)
-- Production database (swap SQLite for Postgres — the schema is portable)
-- Deployment (hosting, environment config, HTTPS)
+- Deployment (hosting, environment config, HTTPS) — **done**, see below
 
 ## Running it locally
 
 ### Backend
+Requires a Postgres database. Locally, either install Postgres or use a free
+hosted one (Render/Supabase/Neon all offer free Postgres instances).
+
 ```bash
 cd backend
 npm install
-cp .env.example .env
-npm start          # or: node src/server.js
-# runs on http://localhost:4000
+cp .env.example .env   # then edit DATABASE_URL to point at your Postgres instance
+npm start               # or: node src/server.js
+# runs on http://localhost:4000, and creates tables automatically on first run
 ```
 
 ### Frontend
@@ -63,6 +65,12 @@ The frontend expects the backend at `http://localhost:4000/api` (set in
 1. Go to `http://localhost:5173/register` and create an agency account.
 2. You'll land on the Dashboard.
 3. Add a few clients and caregivers to see them flow through to the dashboard stats.
+
+## Live deployment
+
+- Frontend: https://careflow-ai-sooty.vercel.app (Vercel)
+- Backend: https://careflow-ai-backend-v3fc.onrender.com (Render)
+- Database: Postgres (see deployment notes below)
 
 ## Suggested build order for what's next
 
